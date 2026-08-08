@@ -1,6 +1,9 @@
+require('dotenv').config();
+
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const databricks = require('./src/databricks');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -50,6 +53,8 @@ app.post('/api/visits', (req, res) => {
   fs.appendFileSync(CSV_PATH, line, 'utf8');
 
   res.status(201).json(row);
+
+  databricks.pushRow(row).catch((err) => console.warn(`Onverwachte fout bij Databricks-push: ${err.message}`));
 });
 
 app.get('/api/visits/recent', (req, res) => {
@@ -63,8 +68,15 @@ app.get('/api/visits/recent', (req, res) => {
 });
 
 ensureCsv();
+databricks.startRetryLoop();
+databricks.flushPending().catch((err) => console.warn(`Fout bij initiële wachtrij-verwerking: ${err.message}`));
 
 app.listen(PORT, () => {
   console.log(`Balie-app draait op http://localhost:${PORT}`);
   console.log(`Data wordt weggeschreven naar ${CSV_PATH}`);
+  console.log(
+    databricks.ENABLED
+      ? 'Databricks-integratie is actief: registraties worden ook naar de Volume gepusht.'
+      : 'Databricks-integratie staat uit (lokaal-only modus).'
+  );
 });

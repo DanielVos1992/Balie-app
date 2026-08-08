@@ -1,2 +1,4 @@
 node_modules/
 data/visits.csv
+data/pending/
+.env
