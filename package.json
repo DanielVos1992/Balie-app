@@ -1,0 +1,14 @@
+{
+  "name": "balie",
+  "version": "1.0.0",
+  "description": "Bezoekersregistratie balie-app die telkens wanneer een bezoekerstype wordt aangeklikt een aantal opvraagt en wegschrijft naar een Databricks-ingest-vriendelijk CSV-bestand.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

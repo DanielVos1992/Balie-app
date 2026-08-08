@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balie &mdash; Bezoekersregistratie</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>Bezoekersregistratie</h1>
+      <p>Kies het type bezoeker om het aantal te registreren</p>
+    </header>
+
+    <main class="button-grid" id="button-grid">
+      <button class="visitor-btn" data-type="huurder" style="--accent:#3b82f6">
+        <span class="visitor-btn__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        </span>
+        <span class="visitor-btn__label">Huurder</span>
+      </button>
+
+      <button class="visitor-btn" data-type="niet-huurder" style="--accent:#f59e0b">
+        <span class="visitor-btn__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        </span>
+        <span class="visitor-btn__label">Niet-huurder</span>
+      </button>
+
+      <button class="visitor-btn" data-type="zakelijk" style="--accent:#10b981">
+        <span class="visitor-btn__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><path d="M2 13h20"/></svg>
+        </span>
+        <span class="visitor-btn__label">Zakelijk</span>
+      </button>
+
+      <button class="visitor-btn" data-type="anders" style="--accent:#8b5cf6">
+        <span class="visitor-btn__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <span class="visitor-btn__label">Anders</span>
+      </button>
+    </main>
+
+    <section class="recent" id="recent-section" hidden>
+      <h2>Laatste registraties</h2>
+      <ul id="recent-list" class="recent-list"></ul>
+    </section>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Aantal bezoekers</h2>
+      <p id="modal-subtitle" class="modal-subtitle"></p>
+
+      <div class="stepper">
+        <button type="button" class="stepper__btn" id="stepper-minus" aria-label="Verlagen">&minus;</button>
+        <input type="number" id="visitor-count" class="stepper__input" min="1" max="999" step="1" value="1" inputmode="numeric" />
+        <button type="button" class="stepper__btn" id="stepper-plus" aria-label="Verhogen">&plus;</button>
+      </div>
+
+      <p class="modal-error" id="modal-error" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn--ghost" id="modal-cancel">Annuleren</button>
+        <button type="button" class="btn btn--primary" id="modal-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
